@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONOLITH — Bespoke Automotive Gallery &amp; Performance Showroom</title>
+  <meta name="description" content="Explore Monolith's curated collection of hypercars, grand tourers, track coupes, and electric performance flagships with an interactive studio configurator and launch telemetry simulator." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090a'/%3E%3Crect x='9' y='9' width='14' height='14' fill='none' stroke='%23c8a472' stroke-width='2' transform='rotate(45 16 16)'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23f3f1ec' transform='rotate(45 16 16)'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll progress hairline -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Precision desktop cursor -->
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Subtle architectural film grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Cinematic Showroom Preloader -->
+  <div id="preloader" class="preloader" role="status" aria-label="Preparing showroom">
+    <div class="preloader-inner">
+      <div class="preloader-brand">MONOLITH</div>
+      <div class="preloader-bar-wrap">
+        <div id="preloader-bar" class="preloader-bar"></div>
+      </div>
+      <div class="preloader-meta">
+        <span id="preloader-status">CALIBRATING STUDIO OPTICS</span>
+        <span id="preloader-pct" class="mono">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Navigation -->
+  <header id="site-header" class="site-header">
+    <a href="#hero" id="nav-logo" class="brand-logo" aria-label="Monolith Home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>MONOLITH</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <a href="#collection" id="nav-collection">Collection</a>
+      <a href="#studio" id="nav-studio">Studio</a>
+      <a href="#telemetry" id="nav-telemetry">Telemetry</a>
+      <a href="#atelier" id="nav-atelier">Craft</a>
+      <a href="#concierge" id="nav-concierge">Reserve</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="audio-toggle-btn" class="icon-btn" type="button" aria-label="Toggle engine audio" aria-pressed="false" title="Toggle Web Audio Engine Sound">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path id="audio-wave-1" class="audio-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path id="audio-wave-2" class="audio-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          <line id="audio-mute-line" x1="23" y1="9" x2="17" y2="15"></line>
+        </svg>
+        <span class="btn-label-sm mono" id="audio-toggle-label">MUTE</span>
+      </button>
+
+      <button id="garage-open-btn" class="garage-btn" type="button" aria-label="Open saved garage">
+        <span>Garage</span>
+        <span id="garage-count" class="garage-count mono">0</span>
+      </button>
+
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
+    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+      <a href="#collection" class="mobile-nav-link">01 Collection</a>
+      <a href="#studio" class="mobile-nav-link">02 Studio Configurator</a>
+      <a href="#telemetry" class="mobile-nav-link">03 Launch Telemetry</a>
+      <a href="#atelier" class="mobile-nav-link">04 Craftsmanship</a>
+      <a href="#concierge" class="mobile-nav-link">05 Private Viewing</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 01. CINEMATIC HERO SHOWROOM -->
+    <section id="hero" class="hero-section" aria-label="Featured Hypercar">
+      <div class="hero-stage" id="hero-stage">
+        <div class="hero-parallax-layer" id="hero-parallax-layer">
+          <img
+            id="hero-car-img"
+            src="assets/hero-hypercar.jpg"
+            alt="Monolith V1-X matte obsidian carbon-fiber hypercar inside dark architectural concrete showroom"
+            class="hero-car-img"
+          />
+          <!-- Optical headlight volumetric bloom (positioned precisely over V1-X headlights) -->
+          <div id="hero-headlight-layer" class="hero-headlight-layer" aria-hidden="true">
+            <span class="hl-beam hl-left"></span>
+            <span class="hl-beam hl-right"></span>
+            <span class="hl-floor-glow"></span>
+          </div>
+          <!-- Dynamic specular softbox sweep -->
+          <div id="hero-specular-sweep" class="specular-sweep" aria-hidden="true"></div>
+        </div>
+
+        <!-- Ambient volumetric dust & light shaft canvas -->
+        <canvas id="hero-atmosphere-canvas" class="hero-atmosphere-canvas" aria-hidden="true"></canvas>
+
+        <!-- Vignette & editorial gradient scrim -->
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <!-- Subtle floating showroom controls -->
+      <div class="hero-top-controls">
+        <div class="hero-location mono">GALLERY 01 &mdash; MUMBAI &middot; LONDON &middot; ZURICH</div>
+        <div class="hero-optical-toggles">
+          <button id="hero-lights-btn" class="optical-pill" type="button" aria-pressed="true">
+            <span class="optical-dot"></span>
+            <span>Beams On</span>
+          </button>
+          <button id="hero-sweep-btn" class="optical-pill" type="button" aria-pressed="true">
+            <span class="optical-dot"></span>
+            <span>Studio Sweep</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Content Overlay -->
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="hero-eyebrow mono reveal-item">2026 FLAGSHIP ALLOCATION &middot; V1-X</p>
+          <h1 class="hero-title reveal-item">Sculpted for<br />pure velocity.</h1>
+          <p class="hero-subtitle reveal-item">
+            Exposed-weave carbon monocoque, twin-turbo hybrid V8, and active ground-effect aerodynamics housed in our quietest darkroom gallery.
+          </p>
+        </div>
+
+        <div class="hero-actions reveal-item">
+          <a href="#collection" id="hero-explore-btn" class="btn btn-primary magnetic">
+            <span>Explore Collection</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg>
+          </a>
+          <a href="#telemetry" id="hero-launch-btn" class="btn btn-secondary magnetic">
+            <span>Launch Simulator</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Telemetry Readout Bar -->
+      <div class="hero-telemetry-bar">
+        <div class="hero-stat">
+          <span class="stat-label mono">OUTPUT</span>
+          <span class="stat-value"><span class="odometer" data-target="1050" data-decimals="0">0</span> <small>PS</small></span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label mono">0&ndash;100 KM/H</span>
+          <span class="stat-value"><span class="odometer" data-target="2.3" data-decimals="1">0.0</span> <small>s</small></span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label mono">TOP SPEED</span>
+          <span class="stat-value"><span class="odometer" data-target="362" data-decimals="0">0</span> <small>km/h</small></span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-label mono">DRY WEIGHT</span>
+          <span class="stat-value"><span class="odometer" data-target="1280" data-decimals="0">0</span> <small>kg</small></span>
+        </div>
+        <a href="#collection" class="scroll-cue" aria-label="Scroll to collection">
+          <span class="mono">SCROLL</span>
+          <span class="scroll-line"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 02. CURATED COLLECTION GALLERY -->
+    <section id="collection" class="section collection-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker mono">01 / CURATED INVENTORY</p>
+            <h2 class="section-title">The Collection</h2>
+          </div>
+          <p class="section-lead">
+            Five bespoke allocations inspected to museum tolerances. Select any chassis to tune its finish, lighting environment, or launch profile.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter vehicles by category">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-filter="all" id="filter-all">All <span class="mono">05</span></button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="hypercar" id="filter-hypercar">Hypercar <span class="mono">01</span></button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="gt" id="filter-gt">Grand Tourer <span class="mono">01</span></button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="electric" id="filter-electric">Electric <span class="mono">01</span></button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="track" id="filter-track">Track <span class="mono">01</span></button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="suv" id="filter-suv">SUV <span class="mono">01</span></button>
+          <span id="filter-indicator" class="filter-indicator" aria-hidden="true"></span>
+        </div>
+
+        <div id="vehicle-grid" class="vehicle-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. INTERACTIVE STUDIO CONFIGURATOR & LIGHTING RIG -->
+    <section id="studio" class="section studio-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker mono">02 / INTERACTIVE ATELIER</p>
+            <h2 class="section-title">Studio Light &amp; Finish</h2>
+          </div>
+          <p class="section-lead">
+            Move across the stage to sweep the overhead softbox across the bodywork. Test calibrated exterior finishes and architectural studio lighting in real time.
+          </p>
+        </div>
+
+        <div class="studio-model-tabs" id="studio-model-tabs" role="tablist" aria-label="Choose vehicle for studio configurator">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="studio-workbench">
+          <!-- Left: Interactive Photorealistic Stage -->
+          <div class="studio-stage-wrap">
+            <div id="studio-stage" class="studio-stage" data-lighting="concrete">
+              <div id="studio-tilt-inner" class="studio-tilt-inner">
+                <img id="studio-car-img" src="assets/hero-hypercar.jpg" alt="Selected vehicle in studio configurator" class="studio-car-img" />
+                <div id="studio-paint-tint" class="studio-paint-tint" aria-hidden="true"></div>
+                <div id="studio-lighting-grade" class="studio-lighting-grade" aria-hidden="true"></div>
+                <div id="studio-headlight-fx" class="studio-headlight-fx" aria-hidden="true">
+                  <span class="st-hl st-hl-1"></span>
+                  <span class="st-hl st-hl-2"></span>
+                </div>
+                <div id="studio-specular-sheen" class="studio-specular-sheen" aria-hidden="true"></div>
+                <div id="studio-floor-reflection" class="studio-floor-reflection" aria-hidden="true"></div>
+              </div>
+
+              <!-- Stage overlays -->
+              <div class="studio-stage-hud">
+                <div class="studio-hud-left">
+                  <span id="studio-active-code" class="mono">CHASSIS NO. V1X-04</span>
+                  <span id="studio-active-name">MONOLITH V1-X</span>
+                </div>
+                <div class="studio-hud-right">
+                  <button id="studio-beams-toggle" class="hud-chip" type="button" aria-pressed="true">Beams</button>
+                  <button id="studio-tilt-toggle" class="hud-chip" type="button" aria-pressed="true">3D Tilt</button>
+                  <button id="studio-reset-btn" class="hud-chip" type="button">Reset</button>
+                </div>
+              </div>
+
+              <div class="studio-interaction-hint mono" aria-hidden="true">MOVE POINTER TO SWEEP SOFTBOX</div>
+            </div>
+
+            <!-- Lighting rig selector below stage -->
+            <div class="lighting-bar" role="group" aria-label="Studio lighting environment">
+              <span class="control-label mono">LIGHTING RIG</span>
+              <div class="lighting-options">
+                <button class="lighting-btn active" data-lighting="concrete" id="light-concrete" type="button">Concrete Gallery</button>
+                <button class="lighting-btn" data-lighting="amber" id="light-amber" type="button">Warm Amber</button>
+                <button class="lighting-btn" data-lighting="alpine" id="light-alpine" type="button">Alpine Daylight</button>
+                <button class="lighting-btn" data-lighting="noir" id="light-noir" type="button">After Hours</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Finish & Specs Control Panel -->
+          <aside class="studio-panel" aria-label="Configuration controls">
+            <div class="panel-group">
+              <div class="panel-group-head">
+                <span class="control-label mono">EXTERIOR FINISH</span>
+                <span id="studio-paint-label" class="panel-selected-val">Obsidian Carbon</span>
+              </div>
+              <div id="paint-swatches" class="paint-swatches" role="radiogroup" aria-label="Exterior paint finish">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="panel-group">
+              <div class="panel-group-head">
+                <span class="control-label mono">BRAKE CALIPER</span>
+                <span id="studio-caliper-label" class="panel-selected-val">Anodized Brass</span>
+              </div>
+              <div id="caliper-swatches" class="caliper-swatches" role="radiogroup" aria-label="Brake caliper finish">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="panel-group">
+              <span class="control-label mono">PERFORMANCE PROFILE</span>
+              <div class="spec-meters">
+                <div class="spec-meter">
+                  <div class="spec-meter-row">
+                    <span>Output</span>
+                    <span id="meter-hp-val" class="mono">1,050 PS</span>
+                  </div>
+                  <div class="spec-meter-track"><div id="meter-hp-bar" class="spec-meter-fill"></div></div>
+                </div>
+                <div class="spec-meter">
+                  <div class="spec-meter-row">
+                    <span>0&ndash;100 km/h</span>
+                    <span id="meter-accel-val" class="mono">2.3 s</span>
+                  </div>
+                  <div class="spec-meter-track"><div id="meter-accel-bar" class="spec-meter-fill"></div></div>
+                </div>
+                <div class="spec-meter">
+                  <div class="spec-meter-row">
+                    <span>Top Velocity</span>
+                    <span id="meter-speed-val" class="mono">362 km/h</span>
+                  </div>
+                  <div class="spec-meter-track"><div id="meter-speed-bar" class="spec-meter-fill"></div></div>
+                </div>
+                <div class="spec-meter">
+                  <div class="spec-meter-row">
+                    <span>Peak Downforce</span>
+                    <span id="meter-aero-val" class="mono">680 kg</span>
+                  </div>
+                  <div class="spec-meter-track"><div id="meter-aero-bar" class="spec-meter-fill"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-pricing">
+              <div>
+                <span class="control-label mono">EST. ALLOCATION</span>
+                <div id="studio-price" class="studio-price mono">$2,450,000</div>
+              </div>
+              <span id="studio-availability" class="availability-text mono">READY FOR VIEWING</span>
+            </div>
+
+            <div class="panel-actions">
+              <button id="studio-save-btn" class="btn btn-primary magnetic" type="button">
+                <span>Save to Garage</span>
+              </button>
+              <button id="studio-drive-btn" class="btn btn-secondary" type="button">
+                <span>Test Launch</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. ULTRA-REALISTIC LAUNCH TELEMETRY SIMULATOR -->
+    <section id="telemetry" class="section telemetry-section">
+      <div class="telemetry-bg-wrap" aria-hidden="true">
+        <img src="assets/cockpit-detail.jpg" alt="" class="telemetry-bg-img" />
+        <canvas id="speed-streaks-canvas" class="speed-streaks-canvas"></canvas>
+        <div class="telemetry-bg-scrim"></div>
+      </div>
+
+      <div class="container telemetry-container">
+        <div class="section-header telemetry-header">
+          <div>
+            <p class="section-kicker mono">03 / DYNO &amp; ACOUSTICS</p>
+            <h2 class="section-title">Launch Telemetry</h2>
+          </div>
+          <div class="telemetry-car-picker">
+            <label for="telemetry-vehicle-select" class="control-label mono">ACTIVE POWERTRAIN</label>
+            <select id="telemetry-vehicle-select" class="styled-select">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <div id="telemetry-cockpit" class="telemetry-cockpit">
+          <!-- Left: G-Force & Boost -->
+          <div class="telemetry-side-panel">
+            <div class="gforce-box">
+              <span class="control-label mono">LONG. / LAT. G</span>
+              <div class="gforce-dial" aria-label="G-force meter">
+                <span class="gf-ring gf-ring-1"></span>
+                <span class="gf-ring gf-ring-2"></span>
+                <span class="gf-cross-h"></span>
+                <span class="gf-cross-v"></span>
+                <div id="gforce-dot" class="gforce-dot"></div>
+              </div>
+              <div class="gforce-readout mono">
+                <span id="gforce-val">0.00</span> <small>G</small>
+              </div>
+            </div>
+
+            <div class="boost-box">
+              <div class="boost-head">
+                <span id="boost-label" class="control-label mono">TURBO BOOST</span>
+                <span id="boost-val" class="mono">0.0 bar</span>
+              </div>
+              <div class="boost-track">
+                <div id="boost-fill" class="boost-fill"></div>
+              </div>
+              <div class="temp-row mono">
+                <span>CORE TEMP</span>
+                <span id="temp-val">88&deg;C</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center: Precision Analog Tachometer -->
+          <div class="tachometer-wrap">
+            <svg id="tach-svg" class="tach-svg" viewBox="0 0 360 360" aria-label="Engine tachometer and speedometer">
+              <defs>
+                <linearGradient id="rpmArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#e5e3de" />
+                  <stop offset="72%" stop-color="#c8a472" />
+                  <stop offset="100%" stop-color="#d93829" />
+                </linearGradient>
+              </defs>
+              <!-- Outer machined bezel -->
+              <circle cx="180" cy="180" r="166" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+              <circle cx="180" cy="180" r="144" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="12" stroke-dasharray="603 305" stroke-linecap="butt" transform="rotate(135 180 180)" />
+              <!-- Dynamic RPM progress arc -->
+              <circle id="tach-progress-arc" cx="180" cy="180" r="144" fill="none" stroke="url(#rpmArcGrad)" stroke-width="10" stroke-dasharray="0 908" stroke-linecap="round" transform="rotate(135 180 180)" />
+              <!-- Ticks injected via JS -->
+              <g id="tach-ticks"></g>
+              <!-- Shift light dots -->
+              <g id="tach-shift-lights"></g>
+              <!-- Center speed readout -->
+              <text x="180" y="160" text-anchor="middle" class="tach-speed-text" id="tach-speed-svg">0</text>
+              <text x="180" y="182" text-anchor="middle" class="tach-unit-text">KM/H</text>
+              <!-- Gear box -->
+              <rect x="156" y="200" width="48" height="44" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+              <text x="180" y="230" text-anchor="middle" class="tach-gear-text" id="tach-gear-svg">N</text>
+              <text x="180" y="274" text-anchor="middle" class="tach-rpm-text" id="tach-rpm-svg">850 RPM</text>
+              <!-- Floating outer sweep pointer (keeps center readouts unobstructed) -->
+              <g id="tach-needle" transform="rotate(-135 180 180)">
+                <line x1="180" y1="70" x2="180" y2="30" stroke="#d93829" stroke-width="3" stroke-linecap="round" />
+                <circle cx="180" cy="36" r="2.5" fill="#f3f1ec" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Right: Run Benchmarks & Controls -->
+          <div class="telemetry-side-panel">
+            <div class="benchmark-list">
+              <div class="benchmark-item">
+                <span class="control-label mono">0&ndash;100 SPLIT</span>
+                <span id="split-100" class="benchmark-val mono">&mdash;</span>
+              </div>
+              <div class="benchmark-item">
+                <span class="control-label mono">0&ndash;200 SPLIT</span>
+                <span id="split-200" class="benchmark-val mono">&mdash;</span>
+              </div>
+              <div class="benchmark-item">
+                <span class="control-label mono">PEAK SPEED</span>
+                <span id="peak-speed" class="benchmark-val mono">0 km/h</span>
+              </div>
+              <div class="benchmark-item">
+                <span class="control-label mono">POWERTRAIN</span>
+                <span id="telemetry-engine-name" class="benchmark-val-sm">4.0L Twin-Turbo V8 Hybrid</span>
+              </div>
+            </div>
+
+            <div class="throttle-controls">
+              <button id="throttle-btn" class="throttle-btn" type="button">
+                <span class="throttle-title">Hold to Launch</span>
+                <span class="throttle-hint mono">OR HOLD SPACEBAR</span>
+              </button>
+              <div class="throttle-sub-row">
+                <button id="auto-run-btn" class="hud-chip hud-chip-wide" type="button">Auto 0&ndash;200</button>
+                <button id="telemetry-audio-btn" class="hud-chip hud-chip-wide" type="button" aria-pressed="false">Sound Off</button>
+                <button id="telemetry-reset-btn" class="hud-chip" type="button">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. CRAFTSMANSHIP & INTERIOR HOTSPOTS -->
+    <section id="atelier" class="section atelier-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker mono">04 / BESPOKE CRAFTSMANSHIP</p>
+            <h2 class="section-title">Tactile Architecture</h2>
+          </div>
+          <p class="section-lead">
+            Every surface inside a Monolith cabin is milled, stitched, or autoclave-cured by hand. Select a numbered point to inspect material provenance.
+          </p>
+        </div>
+
+        <div class="atelier-layout">
+          <div class="atelier-visual" id="atelier-visual">
+            <img id="atelier-img" src="assets/cockpit-detail.jpg" alt="Close-up of bespoke hypercar cockpit featuring knurled titanium toggles, matte carbon weave, and cognac leather" class="atelier-img" />
+            <div class="atelier-scrim" aria-hidden="true"></div>
+
+            <!-- Material Hotspots -->
+            <button class="hotspot active" style="left: 49%; top: 58%;" data-hotspot="0" id="hotspot-0" aria-label="Inspect knurled titanium switches">
+              <span class="hotspot-pulse"></span>
+              <span class="hotspot-num mono">1</span>
+            </button>
+            <button class="hotspot" style="left: 56%; top: 80%;" data-hotspot="1" id="hotspot-1" aria-label="Inspect exposed matte carbon fiber">
+              <span class="hotspot-pulse"></span>
+              <span class="hotspot-num mono">2</span>
+            </button>
+            <button class="hotspot" style="left: 79%; top: 82%;" data-hotspot="2" id="hotspot-2" aria-label="Inspect cognac aniline leather">
+              <span class="hotspot-pulse"></span>
+              <span class="hotspot-num mono">3</span>
+            </button>
+            <button class="hotspot" style="left: 54%; top: 67%;" data-hotspot="3" id="hotspot-3" aria-label="Inspect ambient optical blade">
+              <span class="hotspot-pulse"></span>
+              <span class="hotspot-num mono">4</span>
+            </button>
+          </div>
+
+          <div class="atelier-detail" id="atelier-detail">
+            <span id="atelier-index" class="section-kicker mono">MATERIAL 01 / 04</span>
+            <h3 id="atelier-title" class="atelier-title">Grade-5 Knurled Titanium</h3>
+            <p id="atelier-desc" class="atelier-desc">
+              Each rotary selector and toggle switch is CNC-machined from solid billet titanium in Zurich, micro-blasted for satin diffusion, and mechanically damped to deliver a calibrated 4.2 N click weight.
+            </p>
+            <div class="atelier-specs">
+              <div>
+                <span class="control-label mono">ORIGIN</span>
+                <span id="atelier-origin">Schaffhausen, CH</span>
+              </div>
+              <div>
+                <span class="control-label mono">PROCESS</span>
+                <span id="atelier-process">5-Axis CNC + Anodized</span>
+              </div>
+              <div>
+                <span class="control-label mono">TOLERANCE</span>
+                <span id="atelier-tolerance" class="mono">&plusmn;0.008 mm</span>
+              </div>
+            </div>
+            <div class="atelier-nav">
+              <button id="atelier-prev" class="hud-chip" type="button">&larr; Previous</button>
+              <button id="atelier-next" class="hud-chip" type="button">Next Material &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. FINANCING & PRIVATE VIEWING CONCIERGE -->
+    <section id="concierge" class="section concierge-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker mono">05 / ACQUISITION &amp; VIEWING</p>
+            <h2 class="section-title">Private Concierge</h2>
+          </div>
+          <p class="section-lead">
+            Model tailored acquisition terms or reserve a closed-door gallery viewing and road test at any Monolith location.
+          </p>
+        </div>
+
+        <div class="concierge-grid">
+          <!-- Left: Finance Estimator -->
+          <div class="finance-panel">
+            <h3 class="panel-heading">Acquisition Estimator</h3>
+
+            <div class="form-field">
+              <label for="fin-vehicle" class="control-label mono">VEHICLE</label>
+              <select id="fin-vehicle" class="styled-select"></select>
+            </div>
+
+            <div class="form-field">
+              <div class="range-head">
+                <label for="fin-down" class="control-label mono">DOWN PAYMENT</label>
+                <span id="fin-down-val" class="mono">$490,000 (20%)</span>
+              </div>
+              <input type="range" id="fin-down" min="10" max="60" step="5" value="20" class="styled-range" />
+            </div>
+
+            <div class="form-field">
+              <div class="range-head">
+                <label for="fin-term" class="control-label mono">TERM LENGTH</label>
+                <span id="fin-term-val" class="mono">48 months</span>
+              </div>
+              <input type="range" id="fin-term" min="24" max="72" step="12" value="48" class="styled-range" />
+            </div>
+
+            <div class="finance-result">
+              <div>
+                <span class="control-label mono">EST. MONTHLY (5.9% APR)</span>
+                <div id="fin-monthly" class="finance-monthly mono">$45,942</div>
+              </div>
+              <div class="finance-breakdown mono">
+                <div><span>Financed</span><span id="fin-principal">$1,960,000</span></div>
+                <div><span>Vehicle</span><span id="fin-vehicle-price">$2,450,000</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Private Viewing Form -->
+          <form id="booking-form" class="booking-form" novalidate>
+            <h3 class="panel-heading">Schedule a Private Viewing</h3>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="bk-name" class="control-label mono">FULL NAME</label>
+                <input id="bk-name" name="name" type="text" placeholder="Aarav Mehta" required class="styled-input" />
+              </div>
+              <div class="form-field">
+                <label for="bk-email" class="control-label mono">EMAIL</label>
+                <input id="bk-email" name="email" type="email" placeholder="aarav@domain.com" required class="styled-input" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="bk-vehicle" class="control-label mono">CHASSIS OF INTEREST</label>
+                <select id="bk-vehicle" name="vehicle" class="styled-select"></select>
+              </div>
+              <div class="form-field">
+                <label for="bk-city" class="control-label mono">SHOWROOM GALLERY</label>
+                <select id="bk-city" name="city" class="styled-select">
+                  <option value="Mumbai">Mumbai &mdash; Worli Darkroom</option>
+                  <option value="Bengaluru">Bengaluru &mdash; Lavelle Vault</option>
+                  <option value="London">London &mdash; Mayfair Gallery</option>
+                  <option value="Zurich">Zurich &mdash; Seefeld Atelier</option>
+                  <option value="Monaco">Monaco &mdash; Port Hercule</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="bk-date" class="control-label mono">PREFERRED DATE</label>
+              <input id="bk-date" name="date" type="date" required class="styled-input" />
+            </div>
+
+            <div class="form-field">
+              <label for="bk-notes" class="control-label mono">SPECIFICATION NOTES (OPTIONAL)</label>
+              <textarea id="bk-notes" name="notes" rows="2" placeholder="Request exposed carbon pack, indoor lighting inspection, or track session." class="styled-input"></textarea>
+            </div>
+
+            <div id="booking-error" class="form-error mono" role="alert" aria-live="polite"></div>
+
+            <button id="booking-submit-btn" type="submit" class="btn btn-primary btn-full magnetic">
+              <span>Request Allocation Viewing</span>
+            </button>
+
+            <div id="booking-success" class="booking-success" hidden>
+              <div class="success-head">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Appointment Reserved</span>
+              </div>
+              <p id="booking-success-msg"></p>
+              <button id="booking-another-btn" type="button" class="hud-chip">Book Another Viewing</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-logo"><span class="brand-mark" aria-hidden="true"></span><span>MONOLITH</span></span>
+        <p class="footer-copy">Bespoke automotive gallery &amp; acquisition house. Private appointments only.</p>
+      </div>
+      <div class="footer-links mono">
+        <a href="#collection">Collection</a>
+        <a href="#studio">Studio</a>
+        <a href="#telemetry">Telemetry</a>
+        <a href="#atelier">Craft</a>
+        <a href="#concierge">Concierge</a>
+      </div>
+      <div class="footer-legal mono">&copy; 2026 MONOLITH AUTOMOTIVE GALLERY</div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Garage Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="garage-drawer" class="garage-drawer" aria-label="Saved Garage" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="control-label mono">SAVED ALLOCATIONS</span>
+        <h2 class="drawer-title">Your Garage</h2>
+      </div>
+      <button id="garage-close-btn" class="icon-btn" type="button" aria-label="Close garage drawer">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div id="garage-list" class="garage-list">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="drawer-total-row">
+        <span class="control-label mono">PORTFOLIO VALUE</span>
+        <span id="garage-total" class="mono">$0</span>
+      </div>
+      <button id="garage-book-all-btn" class="btn btn-primary btn-full" type="button">
+        <span>Schedule Viewing for Selection</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
